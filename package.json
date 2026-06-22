@@ -1,6 +1,6 @@
 {
   "name": "@animalab-netizen/typescript-drmanhatan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Observable event runtime for TypeScript applications without telemetry vendor coupling.",
   "type": "module",
   "main": "./dist/index.js",

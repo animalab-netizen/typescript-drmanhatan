@@ -7,7 +7,7 @@
 Current coordinates:
 
 - package: `@animalab-netizen/typescript-drmanhatan`
-- version: `0.1.0`
+- version: `0.1.1`
 - npm owner target: `animalab-netizen`
 - repository: `github.com/animalab-netizen/typescript-drmanhatan`
 
@@ -35,7 +35,7 @@ npm install @animalab-netizen/typescript-drmanhatan
 4. Update `CHANGELOG.md`
 5. Confirm version in `package.json`
 6. Commit release metadata
-7. Create and push tag `v0.1.0`
+7. Create and push tag `v0.1.1`
 
 ### Public Package Gate
 

@@ -72,7 +72,7 @@ The API is usable and already validated through a separate consumer project, but
 
 - package: `@animalab-netizen/typescript-drmanhatan`
 - repository: `typescript-drmanhatan`
-- version: `0.1.0`
+- version: `0.1.1`
 
 Installation:
 
