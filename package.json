@@ -1,0 +1,46 @@
+{
+  "name": "@animalab-netizen/typescript-drmanhatan",
+  "version": "0.1.0",
+  "description": "Observable event runtime for TypeScript applications without telemetry vendor coupling.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "homepage": "https://github.com/animalab-netizen/typescript-drmanhatan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/animalab-netizen/typescript-drmanhatan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/animalab-netizen/typescript-drmanhatan/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "drmanhatan",
+    "typescript",
+    "observability",
+    "telemetry",
+    "events",
+    "websocket"
+  ],
+  "author": "ÂnimaLab <animalab.desenvolvimento@gmail.com>",
+  "license": "Apache-2.0"
+}
