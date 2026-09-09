@@ -2,27 +2,27 @@
 
 ## Current State
 
-`@animalab-netizen/typescript-drmanhatan` is structured as a standalone npm package.
+`@animalab-netizen/typescript-drmanhattan` is structured as a standalone npm package.
 
 Current coordinates:
 
-- package: `@animalab-netizen/typescript-drmanhatan`
-- version: `0.1.1`
+- package: `@animalab-netizen/typescript-drmanhattan`
+- version: `0.1.2`
 - npm owner target: `animalab-netizen`
-- repository: `github.com/animalab-netizen/typescript-drmanhatan`
+- repository: `github.com/animalab-netizen/typescript-drmanhattan`
 
 ## Distribution Model
 
 The package is intended for:
 
-- direct npm distribution as the public TypeScript DrManhatan runtime
-- consumption by validation projects such as `typescript-drmanhatan-consumer`
+- direct npm distribution as the public TypeScript DrManhattan runtime
+- consumption by validation projects such as `typescript-drmanhattan-consumer`
 - installation without any private registry or company-specific domain
 
 ## Installation
 
 ```bash
-npm install @animalab-netizen/typescript-drmanhatan
+npm install @animalab-netizen/typescript-drmanhattan
 ```
 
 ## Release Checklist
@@ -35,15 +35,15 @@ npm install @animalab-netizen/typescript-drmanhatan
 4. Update `CHANGELOG.md`
 5. Confirm version in `package.json`
 6. Commit release metadata
-7. Create and push tag `v0.1.1`
+7. Create and push tag `v0.1.2`
 
 ### Public Package Gate
 
 1. Confirm npm authentication for owner `animalab-netizen`
-2. Confirm the package name remains `@animalab-netizen/typescript-drmanhatan`
+2. Confirm the package name remains `@animalab-netizen/typescript-drmanhattan`
 3. Publish with `npm publish --access public`
 4. Verify the package page on npm
-5. Validate installation from a clean consumer with `npm install @animalab-netizen/typescript-drmanhatan`
+5. Validate installation from a clean consumer with `npm install @animalab-netizen/typescript-drmanhattan`
 6. Publish release notes with install and usage examples
 
 ## Packaging Notes

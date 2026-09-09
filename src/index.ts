@@ -556,7 +556,7 @@ export class EventFactory {
   }
 }
 
-export class DrManhatan {
+export class DrManhattan {
   private readonly bus: EventBus;
   private readonly factory: EventFactory;
 
@@ -713,28 +713,28 @@ export class DrManhatan {
 }
 
 export class ProtocolSessionTracker {
-  protected readonly drManhatan: DrManhatan;
+  protected readonly drManhattan: DrManhattan;
   protected readonly protocol: Protocol;
   public readonly endpoint: ProtocolEndpoint;
   public readonly sessionId: string | undefined;
 
-  public constructor(drManhatan: DrManhatan, protocol: Protocol, endpoint: ProtocolEndpoint, sessionId?: string) {
-    this.drManhatan = drManhatan;
+  public constructor(drManhattan: DrManhattan, protocol: Protocol, endpoint: ProtocolEndpoint, sessionId?: string) {
+    this.drManhattan = drManhattan;
     this.protocol = protocol;
     this.endpoint = endpoint;
     this.sessionId = sessionId;
   }
 
   public connectionStarted(attributes: Attributes = {}): void {
-    this.drManhatan.protocolConnectionStarted(this.protocol, this.endpoint, this.sessionId, attributes);
+    this.drManhattan.protocolConnectionStarted(this.protocol, this.endpoint, this.sessionId, attributes);
   }
 
   public connectionOpened(attributes: Attributes = {}): void {
-    this.drManhatan.protocolConnectionOpened(this.protocol, this.endpoint, this.sessionId, attributes);
+    this.drManhattan.protocolConnectionOpened(this.protocol, this.endpoint, this.sessionId, attributes);
   }
 
   public message(message: ProtocolMessage): void {
-    this.drManhatan.protocolMessage(this.protocol, this.endpoint, message, this.sessionId);
+    this.drManhattan.protocolMessage(this.protocol, this.endpoint, message, this.sessionId);
   }
 
   public inboundMessage(
@@ -800,7 +800,7 @@ export class ProtocolSessionTracker {
   }
 
   public reconnectScheduled(attempt: number, delayMillis: number, reason?: string, attributes: Attributes = {}): void {
-    this.drManhatan.protocolReconnectScheduled(
+    this.drManhattan.protocolReconnectScheduled(
       this.protocol,
       this.endpoint,
       attempt,
@@ -812,16 +812,16 @@ export class ProtocolSessionTracker {
   }
 
   public failure(failure: ProtocolFailure): void {
-    this.drManhatan.protocolFailure(this.protocol, this.endpoint, failure, this.sessionId);
+    this.drManhattan.protocolFailure(this.protocol, this.endpoint, failure, this.sessionId);
   }
 
   public closed(close: ProtocolClose = new ProtocolClose()): void {
-    this.drManhatan.protocolConnectionClosed(this.protocol, this.endpoint, close, this.sessionId);
+    this.drManhattan.protocolConnectionClosed(this.protocol, this.endpoint, close, this.sessionId);
   }
 }
 
 export class WebSocketSessionTracker extends ProtocolSessionTracker {
-  public constructor(drManhatan: DrManhatan, endpoint: ProtocolEndpoint, sessionId?: string) {
-    super(drManhatan, Protocol.WebSocket, endpoint, sessionId);
+  public constructor(drManhattan: DrManhattan, endpoint: ProtocolEndpoint, sessionId?: string) {
+    super(drManhattan, Protocol.WebSocket, endpoint, sessionId);
   }
 }

@@ -1,8 +1,8 @@
-# @animalab-netizen/typescript-drmanhatan
+# @animalab-netizen/typescript-drmanhattan
 
-`@animalab-netizen/typescript-drmanhatan` is the TypeScript member of the DrManhatan observability family.
+`@animalab-netizen/typescript-drmanhattan` is the TypeScript member of the DrManhattan observability family.
 
-Its purpose is to preserve the same event vocabulary already established in `kotlin-drmanhatan` while adapting naturally to web and server-side TypeScript.
+Its purpose is to preserve the same event vocabulary already established in `kotlin-drmanhattan` while adapting naturally to web and server-side TypeScript.
 
 The package provides a compact runtime for:
 
@@ -15,9 +15,9 @@ The package provides a compact runtime for:
 
 The goal is to make event flow easier to standardize, easier to reason about, and less vulnerable to common mistakes around vendor coupling, protocol lifecycle tracking, retry visibility and message-oriented observability.
 
-## Why Use DrManhatan
+## Why Use DrManhattan
 
-`@animalab-netizen/typescript-drmanhatan` is useful when a system needs observability but should not let transport or telemetry concerns leak into business code.
+`@animalab-netizen/typescript-drmanhattan` is useful when a system needs observability but should not let transport or telemetry concerns leak into business code.
 
 Typical gains include:
 
@@ -40,7 +40,7 @@ Asynchrony usually makes systems harder to interpret because cause and effect ar
 - a retry is scheduled elsewhere
 - an error is observed after the original action has already left the current call stack
 
-`@animalab-netizen/typescript-drmanhatan` improves this by giving those steps a shared event model and a shared session context.
+`@animalab-netizen/typescript-drmanhattan` improves this by giving those steps a shared event model and a shared session context.
 
 This helps teams:
 
@@ -50,9 +50,9 @@ This helps teams:
 - expose protocol failures with enough metadata to support analysis and debugging
 - keep asynchronous work observable without forcing domain code to know the final monitoring backend
 
-## What DrManhatan Does Not Claim
+## What DrManhattan Does Not Claim
 
-`@animalab-netizen/typescript-drmanhatan` does not try to replace your network stack, your analytics provider or your monitoring backend.
+`@animalab-netizen/typescript-drmanhattan` does not try to replace your network stack, your analytics provider or your monitoring backend.
 
 It does not open WebSocket connections, execute HTTP calls or guarantee that every team will model events with identical naming conventions. The package is intentionally narrower than that: it standardizes event construction, enrichment and publication so the rest of the system can evolve without forcing the domain layer to know too much about the final destination of those events.
 
@@ -60,24 +60,24 @@ The reason is pragmatic: a communication observability package should make trans
 
 ## Repository
 
-- source: [github.com/animalab-netizen/typescript-drmanhatan](https://github.com/animalab-netizen/typescript-drmanhatan)
+- source: [github.com/animalab-netizen/typescript-drmanhattan](https://github.com/animalab-netizen/typescript-drmanhattan)
 
 ## Status
 
-`@animalab-netizen/typescript-drmanhatan` is in early public release stage and evolving through incremental compatibility-safe improvements.
+`@animalab-netizen/typescript-drmanhattan` is in early public release stage and evolving through incremental compatibility-safe improvements.
 
 The API is usable and already validated through a separate consumer project, but it is still under refinement. Expect incremental improvements in publication maturity, adapter coverage and protocol semantics as the package evolves.
 
 ## Coordinates
 
-- package: `@animalab-netizen/typescript-drmanhatan`
-- repository: `typescript-drmanhatan`
-- version: `0.1.1`
+- package: `@animalab-netizen/typescript-drmanhattan`
+- repository: `typescript-drmanhattan`
+- version: `0.1.2`
 
 Installation:
 
 ```bash
-npm install @animalab-netizen/typescript-drmanhatan
+npm install @animalab-netizen/typescript-drmanhattan
 ```
 
 ## API Stability Notes
@@ -106,7 +106,7 @@ Current guidance:
 - `ProtocolFailure`
 - `ProtocolClose`
 - `EventFactory`
-- `DrManhatan`
+- `DrManhattan`
 - `ProtocolSessionTracker`
 - `WebSocketSessionTracker`
 
@@ -173,7 +173,7 @@ This is the preferred abstraction when the important thing is not one isolated e
 
 ## Protocol Coverage
 
-`@animalab-netizen/typescript-drmanhatan` covers stateful and message-oriented protocols without depending on a specific transport engine.
+`@animalab-netizen/typescript-drmanhattan` covers stateful and message-oriented protocols without depending on a specific transport engine.
 
 This includes use cases such as:
 
@@ -191,10 +191,10 @@ The purpose is not transport execution. The purpose is observability of protocol
 import {
   CommonMetadata,
   DefaultEventBus,
-  DrManhatan,
+  DrManhattan,
   EventFactory,
   HttpError,
-} from "@animalab-netizen/typescript-drmanhatan";
+} from "@animalab-netizen/typescript-drmanhattan";
 
 const bus = new DefaultEventBus();
 bus.subscribe({
@@ -203,7 +203,7 @@ bus.subscribe({
   },
 });
 
-const tracker = new DrManhatan(
+const tracker = new DrManhattan(
   bus,
   new EventFactory({
     metadata: new CommonMetadata("1.0.0", {
@@ -223,12 +223,12 @@ tracker.httpError("Checkout", new HttpError(500, { type: "server_error" }));
 import {
   CommonMetadata,
   DefaultEventBus,
-  DrManhatan,
+  DrManhattan,
   EventFactory,
   ProtocolClose,
   ProtocolEndpoint,
   ProtocolFailure,
-} from "@animalab-netizen/typescript-drmanhatan";
+} from "@animalab-netizen/typescript-drmanhattan";
 
 const bus = new DefaultEventBus();
 bus.subscribe({
@@ -237,7 +237,7 @@ bus.subscribe({
   },
 });
 
-const tracker = new DrManhatan(
+const tracker = new DrManhattan(
   bus,
   new EventFactory({
     metadata: new CommonMetadata("1.0.0", {
@@ -292,13 +292,13 @@ tracker.webSocketConnectionClosed(
 ```ts
 import {
   DefaultEventBus,
-  DrManhatan,
+  DrManhattan,
   EventFactory,
   Protocol,
   ProtocolEndpoint,
-} from "@animalab-netizen/typescript-drmanhatan";
+} from "@animalab-netizen/typescript-drmanhattan";
 
-const tracker = new DrManhatan(new DefaultEventBus(), new EventFactory());
+const tracker = new DrManhattan(new DefaultEventBus(), new EventFactory());
 
 const session = tracker.protocolSession(
   Protocol.Mqtt,
@@ -319,7 +319,7 @@ npm test
 
 ## Consumer Project
 
-The separate consumer project lives locally in this workspace at [typescript-drmanhatan-consumer](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/typescript-drmanhatan-consumer).
+The separate consumer project lives locally in this workspace at [typescript-drmanhattan-consumer](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/typescript-drmanhattan-consumer).
 
 Its purpose is to validate the real adoption mode:
 
@@ -329,21 +329,21 @@ Its purpose is to validate the real adoption mode:
 
 ## Publishing
 
-See [PUBLICATION.md](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/typescript-drmanhatan/PUBLICATION.md).
+See [PUBLICATION.md](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/typescript-drmanhattan/PUBLICATION.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/typescript-drmanhatan/CONTRIBUTING.md).
+See [CONTRIBUTING.md](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/typescript-drmanhattan/CONTRIBUTING.md).
 
 ## Changelog
 
-See [CHANGELOG.md](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/typescript-drmanhatan/CHANGELOG.md).
+See [CHANGELOG.md](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/typescript-drmanhattan/CHANGELOG.md).
 
 ## License
 
-Apache-2.0. See [LICENSE](/Users/caiosanchezchristino/Desktop/drmanhatan-projects/typescript-drmanhatan/LICENSE).
+Apache-2.0. See [LICENSE](/Users/caiosanchezchristino/Desktop/drmanhattan-projects/typescript-drmanhattan/LICENSE).
 
 ## Notes
 
-- semantic parity with `kotlin-drmanhatan` matters more than textual symmetry
+- semantic parity with `kotlin-drmanhattan` matters more than textual symmetry
 - browser and Node adapters should stay optional

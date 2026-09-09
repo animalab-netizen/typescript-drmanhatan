@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   CommonMetadata,
   DefaultEventBus,
-  DrManhatan,
+  DrManhattan,
   Event,
   EventFactory,
   HttpError,
@@ -56,7 +56,7 @@ test("default event bus keeps observer order and isolates observer failure", () 
   assert.equal(errors.length, 1);
 });
 
-test("drmanhatan publishes websocket lifecycle and failure events", () => {
+test("drmanhattan publishes websocket lifecycle and failure events", () => {
   const events = [];
   const bus = new DefaultEventBus();
   bus.subscribe({
@@ -65,7 +65,7 @@ test("drmanhatan publishes websocket lifecycle and failure events", () => {
     }
   });
 
-  const tracker = new DrManhatan(
+  const tracker = new DrManhattan(
     bus,
     new EventFactory({
       metadata: new CommonMetadata("1.0.0")
@@ -112,7 +112,7 @@ test("protocol session tracker emits heartbeat and reconnect events", () => {
     }
   });
 
-  const tracker = new DrManhatan(bus, new EventFactory());
+  const tracker = new DrManhattan(bus, new EventFactory());
   const session = tracker.protocolSession(
     Protocol.Mqtt,
     new ProtocolEndpoint("broker"),
